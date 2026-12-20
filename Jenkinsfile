@@ -34,6 +34,8 @@ pipeline {
         always {
             junit testResults: 'target/cucumber-reports/cucumber.xml', allowEmptyResults: true
             archiveArtifacts artifacts: 'target/cucumber-reports/**', allowEmptyArchive: true
+            cucumber fileIncludePattern: '**/cucumber.json', jsonReportDirectory: 'target/cucumber-reports'
+            allure results: [[path: 'target/allure-results']]
         }
     }
 }

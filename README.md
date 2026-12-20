@@ -98,6 +98,8 @@ Each run writes these files to `target/cucumber-reports`:
 | `cucumber.json` | Input for other reporting tools |
 | `cucumber.xml` | Test results shown by Jenkins |
 
+It also writes raw Allure results to `target/allure-results`. Jenkins builds the Allure report from them.
+
 Each scenario also logs the environment, URL, browser and mode it used. `clean` deletes the previous reports.
 
 ## Jenkins
@@ -121,14 +123,15 @@ Each scenario also logs the environment, URL, browser and mode it used. `clean` 
 | `THREADS` | `threads` | `2` |
 
 Enter `TAGS` without quotes. The same `Jenkinsfile` works on Windows and Linux agents. It shows the test results on
-the build page and archives the reports.
+the build page, archives the reports, and adds Cucumber and Allure report links to each build.
 
 ### Agent requirements
 
 - JDK 17 or later, with `JAVA_HOME` set or `java` on the `PATH`
 - The browser you select
 - Internet access, or internal mirrors, for Maven dependencies and browser drivers
-- The Jenkins Pipeline and JUnit plugins
+- The Jenkins Pipeline, JUnit, Cucumber reports and Allure plugins
+- An Allure installation, added under **Manage Jenkins > Tools**
 - For headed runs, a desktop session. A Windows agent running as a service does not show a browser, and a Linux
   agent needs a virtual display such as Xvfb.
 

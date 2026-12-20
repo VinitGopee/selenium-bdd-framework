@@ -13,7 +13,8 @@ import org.testng.annotations.DataProvider;
                 "pretty",
                 "html:target/cucumber-reports/cucumber.html",
                 "json:target/cucumber-reports/cucumber.json",
-                "junit:target/cucumber-reports/cucumber.xml"
+                "junit:target/cucumber-reports/cucumber.xml",
+                "io.qameta.allure.cucumber8jvm.AllureCucumber8Jvm"
         })
 public class TestRunner extends AbstractTestNGCucumberTests {
 
